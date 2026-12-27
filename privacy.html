@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="WatchRecord 支持页与应用的隐私说明。本页不收集录音或密钥。">
+  <title>隐私说明 · WatchRecord 支持</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="index.html">
+        <img src="mark.svg" width="36" height="36" alt="">
+        <span>
+          <strong>WatchRecord</strong>
+          <span>支持与说明</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="页面导航">
+        <a href="index.html">常见问题</a>
+        <a href="index.html#feedback">反馈</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <h1>隐私说明</h1>
+    <p class="lead">这份说明描述支持页和应用里已经能看到的数据处理方式。它不是法律意见，也不构成运营承诺或保证。</p>
+
+    <section class="privacy-block">
+      <h2>这个支持页</h2>
+      <p>本站是静态页面，只提供说明、搜索和复制反馈模板。页面不设置统计，不加载远程脚本，不提供录音或密钥上传。</p>
+      <p>如果你打开 GitHub Issues，将离开本站并进入 GitHub。Issue 内容是公开的。请勿提交录音、转写、API Key 或其他隐私。</p>
+    </section>
+
+    <section class="privacy-block">
+      <h2>应用里的录音</h2>
+      <p>开始录音需要麦克风权限。录制他人声音前，请告知并取得当地要求的同意。音频和文字先保存在应用本地。你可以回听、修正、导出或删除。</p>
+    </section>
+
+    <section class="privacy-block">
+      <h2>同步与可选云服务</h2>
+      <p>手表录音默认同步到配对的 iPhone。你可以自行决定是否开启 iCloud 同步。开启后，原音、文字和笔记可能进入你的私有 iCloud 空间。</p>
+      <p>本机转写使用系统语音能力。若你启用并授权通义云转写，应用会使用你自己的北京百炼 API Key，以 <code>qwen-audio-3.1-asr-flash</code> 直连阿里云处理录音，按 Token 计费，结果保存回本机。文字 AI 需要另行授权，相关文字会发到你配置的服务地址。应用不会自动改用其他服务商。</p>
+      <p>撤销授权可以停止新的发送，不能撤回已经发出的内容。云转写费用由你的百炼账户承担，本支持页不接触录音或 Key。</p>
+    </section>
+
+    <section class="privacy-block">
+      <h2>删除</h2>
+      <p>可在单条记录或「设置 → 数据与隐私」中删除数据。删除全部记录包括本机原音、文字、派生笔记、本地声纹、地点，以及本机待办提醒和外发配置。若使用 iCloud，同步恢复后删除也可能传播到云端和其他设备。</p>
+      <p>已导出的文件，以及服务商已经收到的数据，需要另外处理。手表尚未同步的录音仍在手表上。</p>
+    </section>
+
+    <section class="privacy-block">
+      <h2>反馈</h2>
+      <p>问题请提交到公开仓库 <a href="https://github.com/realcalu/watchrecord-support/issues" rel="noopener noreferrer">watchrecord-support Issues</a>。提交前请去掉敏感内容。本页没有其他联系方式。</p>
+      <p><a href="index.html#feedback">返回反馈说明</a></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <a href="index.html">常见问题</a>
+      <a href="privacy.html" aria-current="page">隐私说明</a>
+      <p>本页不收集录音或密钥，也不构成法律保证。</p>
+    </div>
+  </footer>
+</body>
+</html>

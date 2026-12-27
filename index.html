@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="WatchRecord 使用说明、常见问题与公开反馈入口。本页不收集录音或密钥。">
+  <title>WatchRecord 支持</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="index.html">
+        <img src="mark.svg" width="36" height="36" alt="">
+        <span>
+          <strong>WatchRecord</strong>
+          <span>支持与说明</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="页面导航">
+        <a href="#faq" aria-current="page">常见问题</a>
+        <a href="#feedback">反馈</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <h1>使用帮助</h1>
+    <p class="lead">WatchRecord 是 iPhone 与 Apple Watch 上的录音和笔记应用。本页只提供静态说明，不接收录音、转写、API Key 或其他个人内容。</p>
+
+    <section class="card" aria-labelledby="setup-title">
+      <h2 id="setup-title">配置步骤</h2>
+      <div class="steps">
+        <ol>
+          <li>在 iPhone 打开 WatchRecord，并按系统提示允许麦克风。录制他人声音前，请先告知并取得当地要求的同意。</li>
+          <li>可在手机或已配对的 Apple Watch 上开始录音。手表录音会先保存在手表，再传到配对的 iPhone。</li>
+          <li>打开「设置 → 转写与整理」，选择转写语言并准备离线语言资源。首次准备可能需要网络。本机转写不需要第三方服务 Key。</li>
+          <li>如需云端转写，打开「设置 → 语音服务」，选择「通义云转写」，填写你自己的阿里云百炼（北京）API Key。应用使用 <code>qwen-audio-3.1-asr-flash</code> 直连百炼，按 Token 计费，可能产生费用。请单独打开录音发送授权。</li>
+          <li>如需总结、自动标题或问答，打开「设置 → AI 服务」单独配置文字模型。文字 AI 与语音转写分开授权、分开计费。</li>
+          <li>整理出的待办需要你核对原话后再确认。未知说话人会保持待确认，不会自动算作你本人。</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">常见问题</h2>
+      <label class="search-label" for="faq-search">搜索问题</label>
+      <input class="search" id="faq-search" type="search" placeholder="例如：同步、转写、待办、删除" autocomplete="off">
+      <p class="empty" id="faq-empty">没有匹配的问题。可以换个词，或到下方反馈。</p>
+      <div class="faq">
+        <details data-faq>
+          <summary>如何开始录音？</summary>
+          <p>在 iPhone 的「今天」页或 Apple Watch 上开始录音。手机「随口记」会先请你确认参与者同意，再请求麦克风。录音过程中可以暂停、继续，也可以标记想回听的时刻。</p>
+          <p>手表充电、来电、系统中断或电量耗尽可能造成缺口。应用会尽量保留已经完成的片段，但不能保证任何环境下都不中断。</p>
+        </details>
+
+        <details data-faq>
+          <summary>手表录音如何同步到手机？</summary>
+          <p>默认优先通过手表与 iPhone 的系统连接传输。手机校验并保存文件后，手表才会清理对应副本。断连后重新连接，或回到前台，可以继续补传。系统决定后台传输时机，因此不一定立刻完成。</p>
+          <p>可在手机查看同步状态，核对手表仍保留的片段。传输完成和转写完成是两件事。</p>
+          <p>iCloud 资料库同步默认关闭。开启后，原音、文字和笔记可以进入你自己的私有 iCloud 空间。手表 iCloud 备用同步需要另外打开，并且两端使用相同的 iCloud 账号。关闭同步不会自动删除已经存在的云端副本。</p>
+        </details>
+
+        <details data-faq>
+          <summary>本机转写要付费吗？</summary>
+          <p>本机转写使用设备上的系统语音能力，不需要填写第三方 Key。设备和语言是否支持，以系统为准。首次准备离线语言资源可能需要联网下载。</p>
+          <p>本机转写可能有错字或漏字。可以回听原音并手动修正。没有识别出文字的片段仍可回听、导出或删除。</p>
+        </details>
+
+        <details data-faq>
+          <summary>如何启用通义云转写？</summary>
+          <p>打开「设置 → 语音服务」，把转写方式改为「通义云转写」，填写你自己的阿里云百炼（北京）API Key，并打开「允许将录音发送到阿里云处理」后保存。Key 只保存在本机，本支持页不会收集它。</p>
+          <p>千问云转写使用 <code>qwen-audio-3.1-asr-flash</code>，由应用直连北京百炼，不经过 WatchRecord 自己的转写服务器。该模型按 Token 计费，可能产生费用，请以阿里云账单为准。文字模型的套餐不能代替语音转写授权。</p>
+          <p>本页不提供百炼账号，也不代填 Key。文字总结和问答仍需在「设置 → AI 服务」单独配置。</p>
+        </details>
+
+        <details data-faq>
+          <summary>文字 AI 要另外配置吗？</summary>
+          <p>要。语音服务只负责转写和声音区分。总结、自动标题和问答使用「设置 → AI 服务」里单独选择的文字服务。应用不捆绑任何服务商 Key。</p>
+          <p>未连接文字 AI 时，仍可录音、本机转写、查找原话，并手动整理待办。连接测试只发送固定探测文字，服务商仍可能计费。授权后，相关文字会发到你选择的服务地址，不会自动改用其他服务商。</p>
+        </details>
+
+        <details data-faq>
+          <summary>待办为什么还要我确认？</summary>
+          <p>摘录和总结可能出错。本机整理时，需要勾选原话才会加入待办。未知说话人保持待确认，不会自动指派给录音者。</p>
+          <p>请在「今天 → 待办」核对原话、责任人和日期后再跟进。这里是应用内待办，不会自动写入系统提醒事项。转写修订后，旧摘录可能过期，需要重新打开核对。</p>
+        </details>
+
+        <details data-faq>
+          <summary>如何删除记录？隐私如何处理？</summary>
+          <p>可在单条记录或「设置 → 数据与隐私」中删除。删除全部记录会移除本机原音、文字、派生笔记、本地声纹、地点，以及本机待办提醒和外发配置。此操作无法撤销，正在进行的录音也会结束。</p>
+          <p>已导出的文件，以及已经发给云转写或文字 AI 服务商的内容，需要你在相应位置另行处理。撤销授权可以停止新的发送，不能撤回已经发出的内容。手表上尚未同步的录音仍留在手表上。</p>
+          <p>更完整的说明见 <a href="privacy.html">隐私说明</a>。</p>
+        </details>
+
+        <details data-faq>
+          <summary>这个支持页会收集我的录音或 Key 吗？</summary>
+          <p>不会。本页是静态页面，没有统计脚本，也不提供上传表单。反馈请走公开的 GitHub Issues。请勿在 Issue 中粘贴录音、转写原文、API Key、账号或其他隐私。</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="feedback" aria-labelledby="feedback-title">
+      <h2 id="feedback-title">反馈</h2>
+      <div class="warn" role="note">
+        <strong>公开反馈，请勿发送隐私。</strong>
+        GitHub Issues 对任何能打开该页面的人可见。不要粘贴录音、对话原文、电话、地址、API Key、验证码或他人信息。
+      </div>
+      <p>请使用专用公开仓库提交问题。本页不会代你发送内容。</p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/realcalu/watchrecord-support/issues/new" rel="noopener noreferrer">打开公开反馈</a>
+        <a class="btn secondary" href="https://github.com/realcalu/watchrecord-support/issues" rel="noopener noreferrer">查看已有问题</a>
+      </div>
+      <label class="search-label" for="feedback-template">可复制的无敏感模板</label>
+      <textarea class="template" id="feedback-template" readonly>标题：简要描述问题
+
+设备：iPhone / Apple Watch / 两者
+系统版本：
+应用版本：
+问题出现的页面或步骤：
+你已经尝试过的操作：
+期望结果：
+实际结果：
+
+请勿填写：录音、转写原文、API Key、账号、验证码、他人姓名或其他隐私。</textarea>
+      <div class="actions">
+        <button class="btn secondary" id="copy-template" type="button">复制模板</button>
+      </div>
+      <p class="muted" id="copy-status" role="status"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <a href="index.html">常见问题</a>
+      <a href="privacy.html">隐私说明</a>
+      <a href="https://github.com/realcalu/watchrecord-support/issues" rel="noopener noreferrer">公开反馈</a>
+      <p>本页说明以当前应用行为为准，不构成服务承诺或法律保证。</p>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
