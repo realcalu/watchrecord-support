@@ -38,7 +38,7 @@
           <li>在 iPhone 打开 WatchRecord，并按系统提示允许麦克风。录制他人声音前，请先告知并取得当地要求的同意。</li>
           <li>可在手机或已配对的 Apple Watch 上开始录音。手表录音会先保存在手表，再传到配对的 iPhone。</li>
           <li>打开「设置 → 转写与整理」，选择转写语言并准备离线语言资源。首次准备可能需要网络。本机转写不需要第三方服务 Key。</li>
-          <li>如需云端转写，打开「设置 → 语音服务」，选择「通义云转写」，填写你自己的阿里云百炼（北京）API Key。应用使用 <code>qwen-audio-3.1-asr-flash</code> 直连百炼，按 Token 计费，可能产生费用。请单独打开录音发送授权。</li>
+          <li>如需云端转写，打开「设置 → 语音服务」，选择「千问云转写」，填写你自己的北京百炼 API Key。获取 Key 可参考 <a href="https://help.aliyun.com/zh/model-studio/get-api-key" rel="noopener noreferrer">阿里云百炼官方说明</a>。新配置默认使用 <code>qwen-audio-3.1-asr-flash</code> 直连百炼，按 Token 计费，可能产生费用。请打开「允许将录音发送到阿里云百炼」。授权明确后，可先点「测试连接」；测试会发送约 1 秒合成静音，可能计费，不会自动开始。</li>
           <li>如需总结、自动标题或问答，打开「设置 → AI 服务」单独配置文字模型。文字 AI 与语音转写分开授权、分开计费。</li>
           <li>整理出的待办需要你核对原话后再确认。未知说话人会保持待确认，不会自动算作你本人。</li>
         </ol>
@@ -71,10 +71,11 @@
         </details>
 
         <details data-faq>
-          <summary>如何启用通义云转写？</summary>
-          <p>打开「设置 → 语音服务」，把转写方式改为「通义云转写」，填写你自己的阿里云百炼（北京）API Key，并打开「允许将录音发送到阿里云处理」后保存。Key 只保存在本机，本支持页不会收集它。</p>
-          <p>千问云转写使用 <code>qwen-audio-3.1-asr-flash</code>，由应用直连北京百炼，不经过 WatchRecord 自己的转写服务器。该模型按 Token 计费，可能产生费用，请以阿里云账单为准。文字模型的套餐不能代替语音转写授权。</p>
-          <p>本页不提供百炼账号，也不代填 Key。文字总结和问答仍需在「设置 → AI 服务」单独配置。</p>
+          <summary>如何启用千问云转写？</summary>
+          <p>打开「设置 → 语音服务」，选择「千问云转写」，粘贴北京百炼 API Key，打开「允许将录音发送到阿里云百炼」后保存。Key 只保存在本机钥匙串，本支持页不会收集它。获取 Key 见 <a href="https://help.aliyun.com/zh/model-studio/get-api-key" rel="noopener noreferrer">阿里云百炼：获取 API Key</a>。</p>
+          <p>新配置默认使用 Qwen-Audio 3.1 直连，模型标识为 <code>qwen-audio-3.1-asr-flash</code>，无需上传服务。直连按 Token 计费，可能产生费用，请以阿里云账单为准。文字 AI 的 Key 或 Token Plan 不能代替语音转写。</p>
+          <p>授权明确后，可先点「测试连接」。测试会发送约 1 秒合成静音，可能计费，不会自动开始。失败后可修改 Key 再试。</p>
+          <p>「高级选项」里仍可能看到已保留的旧异步模型，包括 Filetrans。旧异步接入与直连不同，正式使用时仍可能需要你指定的音频上传服务及存储方。本页不提供百炼账号，也不代填 Key。文字总结和问答仍需在「设置 → AI 服务」单独配置。</p>
         </details>
 
         <details data-faq>
@@ -98,7 +99,7 @@
 
         <details data-faq>
           <summary>这个支持页会收集我的录音或 Key 吗？</summary>
-          <p>不会。本页是静态页面，没有统计脚本，也不提供上传表单。反馈请走公开的 GitHub Issues。请勿在 Issue 中粘贴录音、转写原文、API Key、账号或其他隐私。</p>
+          <p>本页不收集录音或 Key。这是静态页面，没有统计脚本，也不提供上传表单。本站由 GitHub Pages 托管，托管方可能记录访问日志。反馈请走公开的 GitHub Issues。请勿在 Issue 中粘贴录音、转写原文、API Key、账号或其他隐私。</p>
         </details>
       </div>
     </section>
